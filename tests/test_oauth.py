@@ -4,8 +4,11 @@ import base64
 import hashlib
 import json
 import re
+import subprocess
+import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 from urllib.parse import parse_qs, quote_plus, urlsplit
 
 import fakeredis
@@ -816,3 +819,137 @@ async def test_consent_failure_diagnostics_do_not_expose_credentials(setup, capl
             and pending not in response.text
             and browser not in response.text
         )
+
+
+PERPLEXITY_SCRIPT = Path(__file__).resolve().parents[1] / "scripts/prepare_perplexity_oauth.py"
+PERPLEXITY_CALLBACKS = [
+    "https://www.perplexity.ai/rest/connections/oauth_callback",
+    "https://enterprise.perplexity.ai/rest/connections/oauth_callback",
+]
+
+
+def prepare_perplexity(output):
+    return subprocess.run(
+        [sys.executable, str(PERPLEXITY_SCRIPT), "--output", str(output)],
+        capture_output=True,
+        text=True,
+    )
+
+
+def test_perplexity_credentials_stay_private_and_cannot_be_overwritten(tmp_path):
+    output = tmp_path / "perplexity"
+    result = prepare_perplexity(output)
+    assert result.returncode == 0, result.stderr
+    credentials = json.loads((output / "client.json").read_text())
+    registration = json.loads((output / "registration.json").read_text())
+    secret = credentials["client_secret"]
+    assert len(secret) >= 48
+    assert secret not in result.stdout + result.stderr + json.dumps(registration)
+    assert (
+        registration[credentials["client_id"]]["client_secret_sha256"]
+        == hashlib.sha256(secret.encode()).hexdigest()
+    )
+    assert output.stat().st_mode & 0o777 == 0o700
+    for name in ("client.json", "registration.json"):
+        assert (output / name).stat().st_mode & 0o777 == 0o600
+    assert prepare_perplexity(output).returncode != 0
+    assert json.loads((output / "client.json").read_text()) == credentials
+    forbidden = prepare_perplexity(PERPLEXITY_SCRIPT.parent / "private-test-output")
+    assert forbidden.returncode != 0
+    assert not (PERPLEXITY_SCRIPT.parent / "private-test-output").exists()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("callback", PERPLEXITY_CALLBACKS)
+@pytest.mark.parametrize("auth_method", ["basic", "post"])
+async def test_perplexity_registered_flow_refresh_and_revocation(
+    setup, monkeypatch, tmp_path, callback, auth_method
+):
+    _, keys, records, _ = setup
+    output = tmp_path / "perplexity"
+    assert prepare_perplexity(output).returncode == 0
+    credentials = json.loads((output / "client.json").read_text())
+    supplemental = (output / "registration.json").read_text()
+    monkeypatch.setenv("DEEP_AGENTIC_CORE_MCP_OAUTH_ADDITIONAL_CLIENTS", supplemental)
+    # The existing directory registration is independent of the new provider.
+    directory = {
+        "claude-existing": {
+            "name": "Claude",
+            "redirect_uris": ["https://claude.ai/api/mcp/auth_callback"],
+            "client_secret_sha256": hashlib.sha256(b"existing-secret").hexdigest(),
+        }
+    }
+    monkeypatch.setenv("DEEP_AGENTIC_CORE_MCP_OAUTH_DIRECTORY_CLIENTS", json.dumps(directory))
+    config = config_from_environment(ORIGIN, json.dumps(CLIENTS))
+    assert config.clients["chatgpt-test"] == CLIENTS["chatgpt-test"]
+    assert config.clients["claude-existing"] == directory["claude-existing"]
+    app = create_app(
+        key_store=keys,
+        store=MemorySessionStore(),
+        oauth_config=config,
+        oauth_store=records,
+        allowed_hosts=["mcp.example.com"],
+    )
+    client_id = credentials["client_id"]
+    secret = credentials["client_secret"]
+    async with (
+        app.router.lifespan_context(app),
+        httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=ORIGIN) as client,
+    ):
+        bad = await client.get(
+            "/oauth/authorize",
+            params=params(client_id=client_id, redirect_uri=callback + "/not-registered"),
+        )
+        assert bad.status_code == 400 and "location" not in bad.headers
+        response = await consent(client, client_id=client_id, redirect_uri=callback)
+        assert response.status_code == 303
+        code = parse_qs(urlsplit(response.headers["location"]).query)["code"][0]
+        data = exchange(code, client_id=client_id, redirect_uri=callback)
+        assert (await client.post("/oauth/token", data=data)).status_code == 401
+        headers = {}
+        if auth_method == "basic":
+            encoded = base64.b64encode((client_id + ":" + secret).encode()).decode()
+            headers = {"Authorization": "Basic " + encoded}
+        else:
+            data["client_secret"] = secret
+        issued = await client.post("/oauth/token", data=data, headers=headers)
+        assert issued.status_code == 200
+        pair = issued.json()
+        assert (await rpc(client, pair["access_token"])).status_code == 200
+        refresh_data = {
+            "grant_type": "refresh_token",
+            "client_id": client_id,
+            "refresh_token": pair["refresh_token"],
+            "client_secret": secret,
+        }
+        rotated = await client.post("/oauth/token", data=refresh_data)
+        assert rotated.status_code == 200
+        current = rotated.json()
+        assert current["refresh_token"] != pair["refresh_token"]
+        assert (
+            await client.post(
+                "/oauth/revoke",
+                data={
+                    "client_id": client_id,
+                    "client_secret": secret,
+                    "token": current["refresh_token"],
+                },
+            )
+        ).status_code == 200
+        assert (await rpc(client, current["access_token"])).status_code == 401
+        assert (await rpc(client, KEY)).status_code == 200
+
+
+@pytest.mark.parametrize("value", [[], {"chatgpt-test": {}}, {"x": {}}])
+def test_additional_registrations_fail_closed(monkeypatch, value):
+    monkeypatch.setenv("DEEP_AGENTIC_CORE_MCP_OAUTH_DIRECTORY_CLIENTS", "{}")
+    monkeypatch.setenv("DEEP_AGENTIC_CORE_MCP_OAUTH_ADDITIONAL_CLIENTS", json.dumps(value))
+    with pytest.raises(ValueError):
+        config_from_environment(ORIGIN, json.dumps(CLIENTS))
+
+
+def test_additional_registrations_cannot_replace_directory_client(monkeypatch):
+    monkeypatch.setenv("DEEP_AGENTIC_CORE_MCP_OAUTH_DIRECTORY_CLIENTS", '{"existing": {}}')
+    monkeypatch.setenv("DEEP_AGENTIC_CORE_MCP_OAUTH_ADDITIONAL_CLIENTS", '{"existing": {}}')
+    with pytest.raises(ValueError, match="cannot overwrite"):
+        config_from_environment(ORIGIN, json.dumps(CLIENTS))

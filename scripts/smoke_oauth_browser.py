@@ -27,6 +27,8 @@ ORIGIN = "https://mcp.example.com"
 CALLBACKS = {
     "chatgpt": "https://chatgpt.com/connector_platform_oauth_redirect",
     "claude": "https://claude.ai/api/mcp/auth_callback",
+    "perplexity": "https://www.perplexity.ai/rest/connections/oauth_callback",
+    "perplexity-enterprise": "https://enterprise.perplexity.ai/rest/connections/oauth_callback",
 }
 KEY = "a" * 40
 VERIFIER = "v" * 64
@@ -94,7 +96,12 @@ def main() -> None:
     parser.add_argument("--screenshot-dir")
     args = parser.parse_args()
     callback = CALLBACKS[args.provider]
-    client_name = "ChatGPT" if args.provider == "chatgpt" else "Claude"
+    client_name = {
+        "chatgpt": "ChatGPT",
+        "claude": "Claude",
+        "perplexity": "Perplexity",
+        "perplexity-enterprise": "Perplexity",
+    }[args.provider]
     config = OAuthConfig(
         ORIGIN, {"browser-test": {"name": client_name, "redirect_uris": [callback]}}
     )
@@ -159,7 +166,7 @@ def main() -> None:
                 if args.provider == "chatgpt" and decision == "allow":
                     check_portal_return(browser, response.headers["content-security-policy"])
                 images = page.locator(".connection-icons img")
-                assert images.count() == 2
+                assert images.count() == (1 if args.provider.startswith("perplexity") else 2)
                 for element in images.all():
                     assert element.evaluate("img => img.complete && img.naturalWidth > 0")
                 lines = page.locator(".connection-line")
