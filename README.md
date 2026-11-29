@@ -46,11 +46,13 @@ The hosted HTTP server can opt in to OAuth authorization code with PKCE for
 ChatGPT while keeping API keys for local applications. Both credentials use the
 same account and hosted permissions. Rotating refresh tokens renew access
 automatically, with 30-day inactivity and 90-day maximum limits by default.
+See [Perplexity connector setup](docs/perplexity-connector.md) for a separate
+confidential registration and custom plugin import.
 See [ChatGPT OAuth setup](docs/chatgpt-oauth.md)
 for exact client registration, shared storage, consent and token lifecycle.
 This source change is not a hosted rollout or directory publication.
 
-## Workflow skills (plugin 0.1.0)
+## Workflow skills
 
 The source plugin at `plugins/deepagentlabs/` adds four workflows: build with the
 ecosystem, diagnose a workflow, check release readiness and investigate a fleet

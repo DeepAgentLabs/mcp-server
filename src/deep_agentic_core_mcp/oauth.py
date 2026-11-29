@@ -649,10 +649,14 @@ def config_from_environment(public_url: str, raw_clients: str) -> OAuthConfig:
     """Validate opt-in operator settings; no implicit or wildcard callback registration."""
     clients = json.loads(raw_clients)
     directory = json.loads(os.environ.get("DEEP_AGENTIC_CORE_MCP_OAUTH_DIRECTORY_CLIENTS", "{}"))
-    if not isinstance(clients, dict) or not isinstance(directory, dict):
+    additional = json.loads(os.environ.get("DEEP_AGENTIC_CORE_MCP_OAUTH_ADDITIONAL_CLIENTS", "{}"))
+    if not all(isinstance(value, dict) for value in (clients, directory, additional)):
         raise ValueError("OAuth client registrations must be objects")
     if clients.keys() & directory.keys():
         raise ValueError("Directory OAuth clients cannot overwrite existing clients")
+    if (clients.keys() | directory.keys()) & additional.keys():
+        raise ValueError("Additional OAuth clients cannot overwrite existing clients")
+    directory = {**directory, **additional}
     if any(
         not isinstance(entry, dict) or "client_secret_sha256" not in entry
         for entry in directory.values()

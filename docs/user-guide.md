@@ -318,3 +318,7 @@ see [the operator guide](phase6-containment.md).
 ## Tower capability discovery
 
 MCP 0.6.5 adds read-only `tower.capability_contract` with `{}`. See [credentials, candidate semantics and older-server errors](tower-0.10-compatibility.md#discover-through-mcp-065).
+
+
+For Perplexity custom connectors and the four-skill plugin import, follow
+[Perplexity setup](perplexity-connector.md).

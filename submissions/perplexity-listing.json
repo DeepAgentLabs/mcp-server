@@ -1,0 +1,29 @@
+{
+  "status": "Draft proposal; not submitted or published; real Perplexity connection not yet tested",
+  "name": "DeepAgentLabs - AgenticOps",
+  "tagline": "Explore product references and assess agent workflows with DeepAgentLabs tools.",
+  "description": "Search versioned DeepAgentLabs product documentation, inspect hosted compatibility, discover reliability fault families, and validate supported operational artifacts. Account-scoped tools support integration guidance and workflow diagnosis. Some operations require supplied evidence or separately configured runtimes; connecting does not install local packages or enable local chaos execution.",
+  "website": "https://deepagentlabs.io/",
+  "server_url": "https://mcp.deepagentlabs.io/mcp",
+  "documentation_url": "https://deepagentlabs.io/mcp/docs/perplexity-connector/",
+  "privacy_policy_url": "https://deepagentlabs.io/privacy/",
+  "terms_url": "https://deepagentlabs.io/terms/",
+  "support_contact": "deepagentlabs@gmail.com",
+  "auth": {
+    "type": "OAuth authorization code with S256 PKCE",
+    "client_id": "deepagentlabs-perplexity",
+    "scope": "mcp:tools",
+    "client_auth": "client_secret_basic or client_secret_post",
+    "secret_exchange": "Secure fields or agreed secure channel; no secrets in proposal"
+  },
+  "examples": [
+    "Using DeepAgentLabs - AgenticOps, list the available product documentation.",
+    "Show a documented AgenticLens instrumentation example and cite the source.",
+    "Assess this supplied workflow artifact and explain missing evidence."
+  ],
+  "proposal_guide": "https://www.perplexity.ai/help-center/en/articles/2026092501-submit-a-connector-proposal",
+  "notes": [
+    "The public connector proposal is separate from personal/organization plugin imports.",
+    "Confirm all operational and data-handling answers against the published policies and real hosting setup."
+  ]
+}

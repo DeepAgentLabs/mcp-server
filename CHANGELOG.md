@@ -8,6 +8,11 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Prepare Perplexity connector support with a private credential generator, exact
+  personal/Enterprise callbacks, supplemental confidential-client registrations,
+  protocol/browser checks and setup/proposal guidance. Plugin bundle 0.1.6 keeps
+  the existing skills and endpoint; no marketplace publication is claimed.
+
 - Diagnose OAuth consent rejections with safe reason codes in logs and readable
   error descriptions, without logging browser secrets, account keys or tokens.
 

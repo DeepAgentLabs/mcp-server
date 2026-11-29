@@ -61,7 +61,7 @@ files. The bundled brand image is used only for display through the manifests'
 listing fields. There are no executable scripts, hooks or local MCP launchers.
 
 Keep the complete plugin directory when distributing it because the skills
-share a relative reference guide. Plugin version **0.1.5** is independent of the
+share a relative reference guide. Plugin version **0.1.6** is independent of the
 Python server's package version.
 
 ## Privacy and support
@@ -83,6 +83,9 @@ an instruction to execute an unapproved command. The repository's submission
 notes track review cases, evidence and remaining portal requirements.
 
 The source package supports OpenAI and Claude layouts with the same four skills.
+Perplexity can import the complete ZIP or public GitHub plugin folder; its OAuth
+client must be registered and configured separately. See the repository guide at
+<https://deepagentlabs.io/mcp/docs/perplexity-connector/>.
 Listing assets and metadata do not install the package or submit it to either
 platform. A successful local validation is not directory approval or proof of
 end-to-end model acceptance.
