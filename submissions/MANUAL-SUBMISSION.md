@@ -54,7 +54,7 @@ Select **Submit new → MCP connector**:
 | --- | --- |
 | Server URL | `https://mcp.deepagentlabs.io/mcp` |
 | Name | DeepAgentLabs |
-| Publisher | PRAMOD BEGUR NAGARAJ |
+| Publisher | Pramod Begur Nagaraj & DeepAgentLabs Team |
 | Contact/support | deepagentlabs@gmail.com |
 | Documentation | `https://deepagentlabs.io/mcp/docs/` |
 | Privacy policy | `https://deepagentlabs.io/privacy/` |
