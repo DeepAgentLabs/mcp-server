@@ -61,9 +61,11 @@ files. The bundled brand image is used only for display through the manifests'
 listing fields. There are no executable scripts, hooks or local MCP launchers.
 OpenAI skill display metadata is added by the repository's ZIP builder from a
 separate metadata folder; it is excluded from this Claude submission folder.
+The Claude bundle uses a compact existing DeepAgentLabs brand image. The OpenAI
+ZIP builder adds the larger listing icon required by that platform.
 
 Keep the complete plugin directory when distributing it because the skills
-share a relative reference guide. Plugin version **0.1.7** is independent of the
+share a relative reference guide. Plugin version **0.1.8** is independent of the
 Python server's package version.
 
 ## Privacy and support
