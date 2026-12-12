@@ -6,6 +6,14 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Prepare independent plugin 0.1.8 after Claude refused 0.1.7: replace the
+  928,056-byte icon with an existing compact brand asset, below the unverified
+  organization's 500 KiB aggregate image limit. Preserve the large OpenAI icon
+  in ZIP assembly and enforce a conservative 500,000-byte source image budget.
+  Portal revalidation remains required. Python server remains 1.3.1.
+
 ## 1.3.1 - 2026-12-12
 
 ### Added
