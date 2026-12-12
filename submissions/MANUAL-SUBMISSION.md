@@ -2,7 +2,7 @@
 
 The publisher confirmed the Claude MCP connector is Published. The Claude plugin
 bundle is in validation; the OpenAI plugin has not been submitted.
-Source plugin version: 0.1.6. Hosted runtime tested: 1.3.0.
+Source plugin version: 0.1.7. Hosted runtime tested: 1.3.0.
 
 ## 1. Finish the real demo and review rehearsal
 
@@ -66,7 +66,7 @@ Select **Submit new → MCP connector**:
 | OAuth client secret | Copy only from the protected credential store into the secure client-secret field. |
 
 Use `claude-listing.json` for the one-liner, description and other prepared copy.
-Upload the existing logo from `plugins/deepagentlabs/assets/logo.png`.
+Upload the existing logo from `plugins/deepagentlabs/.claude-plugin/icon.png`.
 The suggested slug `deepagentlabs` is not reserved; inspect its availability.
 
 All 34 advertised tools were exercised directly with synthetic fixtures. One
@@ -83,7 +83,18 @@ In the same portal select **Submit new → Plugin bundle**:
 - Repository: `https://github.com/DeepAgentLabs/mcp-server`
 - Plugin path: `plugins/deepagentlabs`
 - Tracked branch: `main`
-- Plugin version: `0.1.6`
+- Plugin version: `0.1.7`
+
+The previous 0.1.6 version was refused by directory policy. Version 0.1.7 moves
+the four OpenAI-only `agents/openai.yaml` files outside this submission folder;
+the OpenAI ZIP builder restores them in its output. It also moves the icon to
+Claude's recommended location. The `agents/` paths are the suspected restriction
+trigger; only portal validation can confirm the exact finding and its resolution.
+After pushing the fix, validate the same repository, folder and branch using
+the Source form, as requested by the refusal. Inspect the named file if the
+finding persists. Validation alone does not submit anything. Then use
+**Check for new commits** on the existing submission, or **Resubmit for review**
+if the submission was rejected. Do not create a duplicate submission.
 
 Connect a GitHub account with push access, validate the current commit, inspect
 the imported listing and four skills, and fill in accurate data-handling and

@@ -53,11 +53,18 @@ plugins/deepagentlabs/
   .claude-plugin/plugin.json
   .mcp.json
   skills/<skill-name>/SKILL.md
-  skills/<skill-name>/agents/openai.yaml
+  .claude-plugin/icon.png
   references/ecosystem.md
   README.md
   LICENSE
 ```
+
+OpenAI skill display metadata lives separately in
+`plugin-metadata/openai/skills/<skill-name>/agents/openai.yaml`.
+`scripts/prepare_submission.py` adds it to the OpenAI candidate ZIP. Keep these
+`agents/` directories outside the Claude submission folder: the directory can
+treat them as agent components even though they contain only OpenAI UI metadata.
+The Claude source keeps all four skills and the shared reference guide.
 
 The portable `mcp.json` uses Streamable HTTP; Claude's `.mcp.json` uses its `http`
 transport name. Both declare `https://mcp.deepagentlabs.io/mcp`, contain no secrets

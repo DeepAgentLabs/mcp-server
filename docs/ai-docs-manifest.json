@@ -4,14 +4,14 @@
   "distribution": "deep-agentic-core-mcp",
   "document": "llms-full.md",
   "content_type": "text/markdown; charset=utf-8",
-  "sha256": "ee8815b8023bd0e569afeba7926657772521a32a03d5b1d10453eef39be3206a",
+  "sha256": "90eea25db580339b2419c59789b87c32c725d379242fae00967f186798ceea92",
   "source_hash_normalization": "UTF-8 text with LF newlines",
   "human_guide": "developer-guide.md",
   "sources": [
     {
       "path": "pyproject.toml",
       "kind": "package-metadata",
-      "sha256": "37a3e5ecb1254cda7a1eb957c6ab959d9a5a95a0dfece8859fc6b281b8718745"
+      "sha256": "e924fdd3c0bf57892ed198cf0a857a5966f689650af4b22da2083a864cbd7687"
     },
     {
       "path": "docs/ai-docs.json",
@@ -36,7 +36,7 @@
     {
       "path": "docs/api-reference.md",
       "kind": "reference",
-      "sha256": "6aba7bd4926005603b6770fd1a383d44fd2b1950070c503e8d34827369f3393b"
+      "sha256": "e54cdcf933c9961328f0678b4417885958bc3cc558172a30787fba3d611e875f"
     },
     {
       "path": "docs/ecosystem-ai-reference.md",
@@ -76,7 +76,7 @@
     {
       "path": "docs/plugin-skills.md",
       "kind": "reference",
-      "sha256": "f4c6d496d0790bda4fabcce2dac23738c9eff2ec2216f42abe7a1ea65b3b2c5b"
+      "sha256": "0069b6c56d0fdcf1fc0f0a35147610a519990f8ae03b3568f890fae5a1cd119f"
     },
     {
       "path": "docs/access-control.md",
@@ -136,7 +136,7 @@
     {
       "path": "docs/user-guide.md",
       "kind": "reference",
-      "sha256": "8325b883842ae45e47e36dabbdbc0475fbe1c520ffa8a77c2593a871ee1f6a65"
+      "sha256": "5c32a34520c3beb99e4ed47534c40a2e356708a1b9b830fd012204759183edee"
     },
     {
       "path": "docs/getting-started.md",
@@ -261,7 +261,7 @@
     {
       "path": "src/deep_agentic_core_mcp/__init__.py",
       "kind": "source-contract",
-      "sha256": "408c278c6ac8797c8195dfdc021503008e501793064cfc0c4c5fb7b0f3cec932"
+      "sha256": "74021302a1866cac6b4dc4622501a8fe4ca134dc7d56434e3f8ecc02ea3862ab"
     },
     {
       "path": "src/deep_agentic_core_mcp/adapters/__init__.py",
@@ -306,7 +306,7 @@
     {
       "path": "src/deep_agentic_core_mcp/oauth.py",
       "kind": "source-contract",
-      "sha256": "bdbe095af2fb4d511dbf5ad521d99cfa8fad3ecda74d8281d4d510f1bba301b5"
+      "sha256": "270530a1a416169957ce4102eb0a2f3efb3003af87643655820172b80160ba09"
     },
     {
       "path": "src/deep_agentic_core_mcp/prompts/__init__.py",
@@ -501,7 +501,7 @@
     {
       "path": "src/deep_agentic_core_mcp/transport_http.py",
       "kind": "source-contract",
-      "sha256": "1a5680226caebdf4bb98e32e0bfb1d465a8d8315a8298bc06fb23f9c84f7427c"
+      "sha256": "d080b3f8da412616c88e08eab196a5c5fa6da4af76445cc19a25a4ca11aa88a9"
     },
     {
       "path": "src/deep_agentic_core_mcp/resources/aios/specification/v0.4/schemas/common.schema.json",

@@ -18,6 +18,30 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "plugins/deepagentlabs"
+OPENAI_METADATA = ROOT / "plugin-metadata/openai"
+
+
+def copy_candidate(candidate: Path) -> None:
+    """Assemble OpenAI metadata outside the folder scanned by Claude's directory."""
+    expected = {
+        Path("skills") / skill.name / "agents/openai.yaml"
+        for skill in (SOURCE / "skills").iterdir()
+        if (skill / "SKILL.md").is_file()
+    }
+    actual = {
+        path.relative_to(OPENAI_METADATA)
+        for path in (OPENAI_METADATA / "skills").rglob("*")
+        if path.is_file()
+    }
+    if actual != expected:
+        raise ValueError("OpenAI display metadata must match the source skills")
+    if any(path.is_symlink() for path in OPENAI_METADATA.rglob("*")):
+        raise ValueError("OpenAI metadata must not contain symlinks")
+    shutil.copytree(SOURCE, candidate)
+    for relative in sorted(expected):
+        target = candidate / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(OPENAI_METADATA / relative, target)
 
 
 def https(value: object) -> bool:
@@ -84,7 +108,7 @@ def main() -> None:
         missing.append("review.demo_recording_url")
     output.mkdir(parents=True, exist_ok=False)
     candidate = output / "deepagentlabs"
-    shutil.copytree(SOURCE, candidate)
+    copy_candidate(candidate)
     archive = output / ("deepagentlabs-" + manifest["version"] + "-candidate.zip")
     with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as bundle:
         for item in sorted(candidate.rglob("*")):
@@ -93,8 +117,9 @@ def main() -> None:
     with zipfile.ZipFile(archive) as bundle:
         names = set(bundle.namelist())
         assert "deepagentlabs/plugin.json" in names
-        assert "deepagentlabs/assets/logo.png" in names
+        assert "deepagentlabs/.claude-plugin/icon.png" in names
         assert len([name for name in names if name.endswith("/SKILL.md")]) == 4
+        assert len([name for name in names if name.endswith("/agents/openai.yaml")]) == 4
         assert not any(".app.json" in name or "/submissions/" in name for name in names)
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
     (output / "SHA256SUMS").write_text(digest + "  " + archive.name + "\n")

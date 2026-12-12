@@ -59,9 +59,11 @@ The package includes the four skills, their shared reference guide, portable
 OpenAI metadata, Claude metadata and the corresponding remote MCP connection
 files. The bundled brand image is used only for display through the manifests'
 listing fields. There are no executable scripts, hooks or local MCP launchers.
+OpenAI skill display metadata is added by the repository's ZIP builder from a
+separate metadata folder; it is excluded from this Claude submission folder.
 
 Keep the complete plugin directory when distributing it because the skills
-share a relative reference guide. Plugin version **0.1.6** is independent of the
+share a relative reference guide. Plugin version **0.1.7** is independent of the
 Python server's package version.
 
 ## Privacy and support
