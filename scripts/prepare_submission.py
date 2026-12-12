@@ -19,6 +19,20 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "plugins/deepagentlabs"
 OPENAI_METADATA = ROOT / "plugin-metadata/openai"
+CLAUDE_IMAGE_BUDGET = 500_000  # Conservative decimal budget below the 500 KiB portal limit.
+IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"}
+
+
+def check_claude_image_budget(source: Path) -> int:
+    """Check the unverified-organization aggregate image limit before packaging."""
+    total = sum(
+        path.stat().st_size
+        for path in source.rglob("*")
+        if path.is_file() and path.suffix.lower() in IMAGE_SUFFIXES
+    )
+    if total > CLAUDE_IMAGE_BUDGET:
+        raise ValueError(f"Claude image budget exceeded: {total} > {CLAUDE_IMAGE_BUDGET} bytes")
+    return total
 
 
 def copy_candidate(candidate: Path) -> None:
@@ -37,11 +51,17 @@ def copy_candidate(candidate: Path) -> None:
         raise ValueError("OpenAI display metadata must match the source skills")
     if any(path.is_symlink() for path in OPENAI_METADATA.rglob("*")):
         raise ValueError("OpenAI metadata must not contain symlinks")
+    check_claude_image_budget(SOURCE)
     shutil.copytree(SOURCE, candidate)
     for relative in sorted(expected):
         target = candidate / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(OPENAI_METADATA / relative, target)
+    # OpenAI requires a square logo of at least 256 px; Claude uses a smaller
+    # existing brand asset to stay below its aggregate unverified image limit.
+    shutil.copyfile(
+        OPENAI_METADATA / ".claude-plugin/icon.png", candidate / ".claude-plugin/icon.png"
+    )
 
 
 def https(value: object) -> bool:
@@ -82,7 +102,8 @@ def main() -> None:
     for key in ("logo", "composerIcon"):
         path = (SOURCE / interface[key]).resolve()
         assert path.is_relative_to(SOURCE.resolve())
-        data = path.read_bytes()
+        overlay = OPENAI_METADATA / path.relative_to(SOURCE.resolve())
+        data = (overlay if overlay.is_file() else path).read_bytes()
         assert data.startswith(b"\x89PNG\r\n\x1a\n") and len(data) <= 5 * 1024 * 1024
         width, height = struct.unpack(">II", data[16:24])
         assert (256 if key == "logo" else 48) <= width == height <= 4096
@@ -129,6 +150,7 @@ def main() -> None:
         "archive": archive.name,
         "sha256": digest,
         "local_structure_checks": "passed",
+        "claude_source_image_bytes": check_claude_image_budget(SOURCE),
         "missing_package_materials": missing,
         "manual_verifications_required": [
             "Fetch and inspect all four actual listing URLs and play back the demo URL",
