@@ -8,8 +8,8 @@ contact **deepagentlabs@gmail.com**, no payments/purchases, and all countries ea
 platform supports. The product name remains **DeepAgentLabs**. Identity and
 domain verification must still be checked in the actual portals.
 
-The canonical source is `plugins/deepagentlabs`, version 0.1.8. An OpenAI upload
-is a separate ZIP copy of that directory; the original stays in the repository.
+The canonical source is `plugins/deepagentlabs`, version 0.1.9. An OpenAI upload
+is a separate ZIP that adds the files in `plugin-metadata/openai`.
 Claude reads the plugin folder from GitHub and accepts the hosted MCP server as
 a separate connector submission. `claude-listing.json` is a human worksheet,
 not an API payload and not an uploaded plugin manifest.
