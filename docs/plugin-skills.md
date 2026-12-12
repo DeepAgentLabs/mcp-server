@@ -70,9 +70,9 @@ organizations that are not Verified, so add OpenAI-only files under
 `plugin-metadata/openai/` instead. The builder overlays them into the OpenAI ZIP.
 
 The directory also word-matches skill and reference text for setup steps, shell
-commands, account-secret names and web addresses, even in harmless sentences. Keep
-those details in the plugin README, which is exempt, or in the product references
-that the skills retrieve. The builder runs an approximate local version of this
+commands, account-secret names and web addresses, even in harmless sentences. Web
+addresses may stay in the plugin README, but the other wording may not. Keep such
+details in the product references that the skills retrieve. The builder runs an approximate local version of this
 check; only the portal's result is authoritative.
 
 OpenAI skill display metadata lives separately in
