@@ -119,6 +119,10 @@ and skills, and removes the author email from the Claude manifest; the contact
 address stays in the README. If harmless text is still flagged, use
 **Appeal this decision** and explain why the text is needed.
 
+Once a version is live, keep `name`, `displayName` and `author` in
+`.claude-plugin/plugin.json` identical to it. The directory does not automatically
+accept an update that changes them.
+
 Connect a GitHub account with push access, validate the current commit, inspect
 the imported listing and four skills, and fill in accurate data-handling and
 compliance answers. Pair/reference the separately submitted MCP connector where
