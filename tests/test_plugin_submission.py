@@ -42,9 +42,7 @@ def test_openai_candidate_preserves_metadata_outside_claude_source(tmp_path: Pat
     ).read_bytes()
     assert claude["version"] == json.loads((candidate / "plugin.json").read_text())["version"]
     for name in submission.PORTABLE_FILES:
-        assert (candidate / name).read_bytes() == (
-            submission.OPENAI_METADATA / name
-        ).read_bytes()
+        assert (candidate / name).read_bytes() == (submission.OPENAI_METADATA / name).read_bytes()
 
 
 def test_missing_openai_metadata_fails_before_copy(
@@ -65,7 +63,7 @@ def test_claude_source_image_budget() -> None:
 
 def test_claude_source_holds_only_allowlisted_files() -> None:
     source = submission.SOURCE
-    assert submission.check_claude_files(source) == 9
+    assert submission.check_claude_files(source) == 10
     for name in ("plugin.json", "mcp.json", "LICENSE"):
         assert not (source / name).exists()
 
