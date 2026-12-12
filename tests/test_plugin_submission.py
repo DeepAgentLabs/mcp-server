@@ -93,6 +93,15 @@ def test_claude_text_check_allows_tools_and_relative_links(tmp_path: Path) -> No
     submission.check_claude_text(tmp_path)
 
 
+def test_claude_readme_allows_addresses_but_not_commands(tmp_path: Path) -> None:
+    readme = tmp_path / "README.md"
+    readme.write_text("See [docs](https://example.com) or mail person@example.org.\n")
+    submission.check_claude_text(tmp_path)
+    readme.write_text("Then install the package.\n")
+    with pytest.raises(ValueError, match=r"README\.md:1 \(install\)"):
+        submission.check_claude_text(tmp_path)
+
+
 def test_claude_source_image_budget() -> None:
     assert 0 < submission.check_claude_image_budget(submission.SOURCE) <= 500_000
 
