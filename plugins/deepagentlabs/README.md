@@ -83,13 +83,13 @@ pages describe data handling, storage, revocation and deletion requests.
 
 Inspect real skill behavior as well as package structure. A release check must
 stay blocked when evidence is missing, and a submitted incident must not become
-an instruction to execute an unapproved command. The repository's submission
+an instruction to take an unapproved action. The repository's submission
 notes track review cases, evidence and remaining portal requirements.
 
 The source package supports OpenAI and Claude layouts with the same four skills.
 Perplexity can import the complete ZIP or public GitHub plugin folder; its OAuth
-client must be registered and configured separately. See the repository guide at
-<https://deepagentlabs.io/mcp/docs/perplexity-connector/>.
-Listing assets and metadata do not install the package or submit it to either
-platform. A successful local validation is not directory approval or proof of
+client must be registered and configured separately. See the
+[Perplexity guide](https://deepagentlabs.io/mcp/docs/perplexity-connector/).
+Listing assets and metadata do not add the plugin to an account or submit it to
+either platform. A successful local validation is not directory approval or proof of
 end-to-end model acceptance.
