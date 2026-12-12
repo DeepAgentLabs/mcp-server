@@ -3548,6 +3548,12 @@ OpenAI skill display metadata lives separately in
 `agents/` directories outside the Claude submission folder: the directory can
 treat them as agent components even though they contain only OpenAI UI metadata.
 The Claude source keeps all four skills and the shared reference guide.
+Its compact icon stays under Claude's aggregate 500 KiB image limit for
+unverified organizations. The OpenAI candidate builder overlays the larger
+icon from `plugin-metadata/openai/.claude-plugin/icon.png` to satisfy that
+platform's minimum logo dimensions. Local packaging checks cap the total
+Claude source images conservatively at 500,000 bytes; portal validation still
+checks the remaining directory rules.
 
 The portable `mcp.json` uses Streamable HTTP; Claude's `.mcp.json` uses its `http`
 transport name. Both declare `https://mcp.deepagentlabs.io/mcp`, contain no secrets

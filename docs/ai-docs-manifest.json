@@ -4,7 +4,7 @@
   "distribution": "deep-agentic-core-mcp",
   "document": "llms-full.md",
   "content_type": "text/markdown; charset=utf-8",
-  "sha256": "90eea25db580339b2419c59789b87c32c725d379242fae00967f186798ceea92",
+  "sha256": "5da36c12395a317649ec2d227e0cc2505bd1a067a6139fdf3aae6c1c8d39a893",
   "source_hash_normalization": "UTF-8 text with LF newlines",
   "human_guide": "developer-guide.md",
   "sources": [
@@ -76,7 +76,7 @@
     {
       "path": "docs/plugin-skills.md",
       "kind": "reference",
-      "sha256": "0069b6c56d0fdcf1fc0f0a35147610a519990f8ae03b3568f890fae5a1cd119f"
+      "sha256": "d7104141822bd8acafc8f6e3bd93222b184b2d1485559c57d4ebafd9c081ad0c"
     },
     {
       "path": "docs/access-control.md",
