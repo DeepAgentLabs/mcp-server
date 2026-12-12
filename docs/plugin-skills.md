@@ -69,6 +69,12 @@ that are not plain UTF-8. Claude's directory refuses restricted file types from
 organizations that are not Verified, so add OpenAI-only files under
 `plugin-metadata/openai/` instead. The builder overlays them into the OpenAI ZIP.
 
+The directory also word-matches skill and reference text for setup steps, shell
+commands, account-secret names and web addresses, even in harmless sentences. Keep
+those details in the plugin README, which is exempt, or in the product references
+that the skills retrieve. The builder runs an approximate local version of this
+check; only the portal's result is authoritative.
+
 OpenAI skill display metadata lives separately in
 `plugin-metadata/openai/skills/<skill-name>/agents/openai.yaml`.
 `scripts/prepare_submission.py` adds it to the OpenAI candidate ZIP. Keep these
