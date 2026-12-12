@@ -52,6 +52,7 @@ alone is not enforcement; a serialized decision or AIOS artifact grants no autho
 
 ## Deliver
 
-Provide working changes or the requested example, setup steps that the evidence supports, and the observed validation result. Cite the
+Provide working changes or the requested example, setup steps that the evidence
+supports, and the observed validation result. Cite the
 product reference for non-obvious API choices. Do not describe a successful
 synthetic example, library setup or schema validation as production acceptance.
