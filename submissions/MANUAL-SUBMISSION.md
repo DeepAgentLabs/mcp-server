@@ -2,7 +2,7 @@
 
 The publisher confirmed the Claude MCP connector is Published. The Claude plugin
 bundle is in validation; the OpenAI plugin has not been submitted.
-Source plugin version: 0.1.7. Hosted runtime tested: 1.3.0.
+Source plugin version: 0.1.8. Hosted runtime tested: 1.3.1.
 
 ## 1. Finish the real demo and review rehearsal
 
@@ -83,7 +83,7 @@ In the same portal select **Submit new → Plugin bundle**:
 - Repository: `https://github.com/DeepAgentLabs/mcp-server`
 - Plugin path: `plugins/deepagentlabs`
 - Tracked branch: `main`
-- Plugin version: `0.1.7`
+- Plugin version: `0.1.8`
 
 The previous 0.1.6 version was refused by directory policy. Version 0.1.7 moves
 the four OpenAI-only `agents/openai.yaml` files outside this submission folder;
@@ -95,6 +95,15 @@ the Source form, as requested by the refusal. Inspect the named file if the
 finding persists. Validation alone does not submit anything. Then use
 **Check for new commits** on the existing submission, or **Resubmit for review**
 if the submission was rejected. Do not create a duplicate submission.
+
+The portal also refused 0.1.7 with `LOCAL_CODE_FILE_TYPE`. Its expanded rule caps
+all bundled images together at 500 KiB; the single icon was 928,056 bytes.
+Version 0.1.8 replaces that Claude asset with the existing 34,319-byte, 152 px
+Control Tower logo. The OpenAI builder restores the original 1254 px icon from
+outside the submitted folder. Local preflight conservatively caps Claude images
+at 500,000 bytes and tests the aggregate, including nested files. This resolves
+the observed size violation; portal validation must still confirm whether
+additional files trigger the same broad finding.
 
 Connect a GitHub account with push access, validate the current commit, inspect
 the imported listing and four skills, and fill in accurate data-handling and

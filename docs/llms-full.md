@@ -608,7 +608,7 @@ Check the client's executable/environment, optional adapter readiness and select
 
 Source: [docs/api-reference.md](https://github.com/DeepAgentLabs/mcp-server/blob/main/docs/api-reference.md)
 
-**Version:** 1.3.1
+**Version:** 1.3.2
 
 The server's public interface is the MCP protocol: tools, resources and prompt templates, served over local stdio or authenticated HTTP. This page lists every interface in one place. For each tool's exact input schema, prerequisites and examples, see the [generated tool catalog](https://github.com/DeepAgentLabs/mcp-server/blob/main/docs/tools.md).
 
@@ -3548,6 +3548,12 @@ OpenAI skill display metadata lives separately in
 `agents/` directories outside the Claude submission folder: the directory can
 treat them as agent components even though they contain only OpenAI UI metadata.
 The Claude source keeps all four skills and the shared reference guide.
+Its compact icon stays under Claude's aggregate 500 KiB image limit for
+unverified organizations. The OpenAI candidate builder overlays the larger
+icon from `plugin-metadata/openai/.claude-plugin/icon.png` to satisfy that
+platform's minimum logo dimensions. Local packaging checks cap the total
+Claude source images conservatively at 500,000 bytes; portal validation still
+checks the remaining directory rules.
 
 The portable `mcp.json` uses Streamable HTTP; Claude's `.mcp.json` uses its `http`
 transport name. Both declare `https://mcp.deepagentlabs.io/mcp`, contain no secrets

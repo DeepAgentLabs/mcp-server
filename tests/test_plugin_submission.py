@@ -2,6 +2,10 @@
 
 import importlib.util
 import json
+import struct
+import subprocess
+import sys
+import zipfile
 from pathlib import Path
 
 import pytest
@@ -33,6 +37,9 @@ def test_openai_candidate_preserves_metadata_outside_claude_source(tmp_path: Pat
     assert (candidate / "README.md").read_bytes() == (source / "README.md").read_bytes()
     claude = json.loads((candidate / ".claude-plugin/plugin.json").read_text())
     assert (candidate / claude["icon"]).is_file()
+    assert (candidate / claude["icon"]).read_bytes() == (
+        submission.OPENAI_METADATA / ".claude-plugin/icon.png"
+    ).read_bytes()
     assert claude["version"] == json.loads((candidate / "plugin.json").read_text())["version"]
 
 
@@ -46,3 +53,33 @@ def test_missing_openai_metadata_fails_before_copy(
     with pytest.raises(ValueError, match="must match the source skills"):
         submission.copy_candidate(candidate)
     assert not candidate.exists()
+
+
+def test_claude_source_image_budget() -> None:
+    assert 0 < submission.check_claude_image_budget(submission.SOURCE) <= 500_000
+
+
+def test_claude_image_budget_counts_all_images(tmp_path: Path) -> None:
+    (tmp_path / "icon.png").write_bytes(b"x" * 300_000)
+    assets = tmp_path / "assets"
+    assets.mkdir()
+    (assets / "second.PNG").write_bytes(b"x" * 200_001)
+    with pytest.raises(ValueError, match="Claude image budget exceeded"):
+        submission.check_claude_image_budget(tmp_path)
+
+
+def test_submission_command_validates_the_assembled_openai_icon(tmp_path: Path) -> None:
+    output = tmp_path / "submission"
+    result = subprocess.run(
+        [sys.executable, str(ROOT / "scripts/prepare_submission.py"), "--output", str(output)],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    report = json.loads(result.stdout)
+    assert report["claude_source_image_bytes"] <= 500_000
+    with zipfile.ZipFile(output / report["archive"]) as bundle:
+        icon = bundle.read("deepagentlabs/.claude-plugin/icon.png")
+        width, height = struct.unpack(">II", icon[16:24])
+        assert 256 <= width == height <= 4096
+        assert icon == (submission.OPENAI_METADATA / ".claude-plugin/icon.png").read_bytes()
