@@ -7,7 +7,7 @@
     "server_url": "https://mcp.deepagentlabs.io/mcp",
     "documentation_url": "https://deepagentlabs.io/mcp/docs/",
     "support_contact": "deepagentlabs@gmail.com",
-    "icon": "../plugins/deepagentlabs/assets/logo.png",
+    "icon": "../plugins/deepagentlabs/.claude-plugin/icon.png",
     "suggested_slug": "deepagentlabs-agenticops",
     "authentication_required": true,
     "oauth_client_id": "deepagentlabs-claude-directory",
@@ -19,7 +19,7 @@
     "repository": "https://github.com/DeepAgentLabs/mcp-server",
     "plugin_path": "plugins/deepagentlabs",
     "tracked_branch": "main",
-    "version": "0.1.6",
+    "version": "0.1.7",
     "publisher": "PRAMOD BEGUR NAGARAJ",
     "contact": "deepagentlabs@gmail.com",
     "display_name": "DeepAgentLabs - AgenticOps"
