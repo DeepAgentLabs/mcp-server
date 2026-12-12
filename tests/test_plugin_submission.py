@@ -41,6 +41,10 @@ def test_openai_candidate_preserves_metadata_outside_claude_source(tmp_path: Pat
         submission.OPENAI_METADATA / ".claude-plugin/icon.png"
     ).read_bytes()
     assert claude["version"] == json.loads((candidate / "plugin.json").read_text())["version"]
+    for name in submission.PORTABLE_FILES:
+        assert (candidate / name).read_bytes() == (
+            submission.OPENAI_METADATA / name
+        ).read_bytes()
 
 
 def test_missing_openai_metadata_fails_before_copy(
