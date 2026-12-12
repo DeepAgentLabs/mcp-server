@@ -608,7 +608,7 @@ Check the client's executable/environment, optional adapter readiness and select
 
 Source: [docs/api-reference.md](https://github.com/DeepAgentLabs/mcp-server/blob/main/docs/api-reference.md)
 
-**Version:** 1.3.2
+**Version:** 1.3.3
 
 The server's public interface is the MCP protocol: tools, resources and prompt templates, served over local stdio or authenticated HTTP. This page lists every interface in one place. For each tool's exact input schema, prerequisites and examples, see the [generated tool catalog](https://github.com/DeepAgentLabs/mcp-server/blob/main/docs/tools.md).
 
@@ -3459,7 +3459,8 @@ Anthropic's directory can hold the separate confidential client for the exact
 hosted URL and the fixed `https://claude.ai/api/mcp/auth_callback` callback.
 Claude Code's loopback/CIMD registration is a separate unsupported flow; do not
 claim that directory credentials make native Claude Code OAuth work. OpenAI's
-package declares its provided client and authentication method in `mcp.json`.
+package declares its provided client and authentication method in
+`plugin-metadata/openai/mcp.json`.
 Register the exact callback shown by the saved portal connection; never add a
 wildcard or assume a draft upload configured the running server.
 
@@ -3531,16 +3532,26 @@ of the manuals or assume that the user's machine has a sibling checkout.
 
 ```text
 plugins/deepagentlabs/
-  plugin.json
-  mcp.json
   .claude-plugin/plugin.json
   .mcp.json
   skills/<skill-name>/SKILL.md
   .claude-plugin/icon.png
   references/ecosystem.md
   README.md
-  LICENSE
+  LICENSE.md
+
+plugin-metadata/openai/
+  plugin.json
+  mcp.json
+  .claude-plugin/icon.png
+  skills/<skill-name>/agents/openai.yaml
 ```
+
+The Claude folder contains only the files listed above.
+`scripts/prepare_submission.py` rejects any other file, symlinks, and text files
+that are not plain UTF-8. Claude's directory refuses restricted file types from
+organizations that are not Verified, so add OpenAI-only files under
+`plugin-metadata/openai/` instead. The builder overlays them into the OpenAI ZIP.
 
 OpenAI skill display metadata lives separately in
 `plugin-metadata/openai/skills/<skill-name>/agents/openai.yaml`.
