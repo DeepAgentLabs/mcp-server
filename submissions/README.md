@@ -9,7 +9,7 @@ platform supports. The product name remains **DeepAgentLabs**. Claude listings s
 developer as **Pramod Begur Nagaraj & DeepAgentLabs Team**. Identity and
 domain verification must still be checked in the actual portals.
 
-The canonical source is `plugins/deepagentlabs`, version 0.1.10. An OpenAI upload
+The canonical source is `plugins/deepagentlabs`, version 0.1.11. An OpenAI upload
 is a separate ZIP that adds the files in `plugin-metadata/openai`.
 Claude reads the plugin folder from GitHub and accepts the hosted MCP server as
 a separate connector submission. `claude-listing.json` is a human worksheet,
