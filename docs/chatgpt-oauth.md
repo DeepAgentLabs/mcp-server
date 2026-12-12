@@ -196,7 +196,8 @@ Anthropic's directory can hold the separate confidential client for the exact
 hosted URL and the fixed `https://claude.ai/api/mcp/auth_callback` callback.
 Claude Code's loopback/CIMD registration is a separate unsupported flow; do not
 claim that directory credentials make native Claude Code OAuth work. OpenAI's
-package declares its provided client and authentication method in `mcp.json`.
+package declares its provided client and authentication method in
+`plugin-metadata/openai/mcp.json`.
 Register the exact callback shown by the saved portal connection; never add a
 wildcard or assume a draft upload configured the running server.
 
