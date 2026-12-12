@@ -2,7 +2,7 @@
 
 The publisher confirmed the Claude MCP connector is Published. The Claude plugin
 bundle is in validation; the OpenAI plugin has not been submitted.
-Source plugin version: 0.1.11. Hosted runtime tested: 1.3.1.
+Source plugin version: 0.1.12. Hosted runtime tested: 1.3.1.
 
 ## 1. Finish the real demo and review rehearsal
 
@@ -84,7 +84,7 @@ In the same portal select **Submit new → Plugin bundle**:
 - Repository: `https://github.com/DeepAgentLabs/mcp-server`
 - Plugin path: `plugins/deepagentlabs`
 - Tracked branch: `main`
-- Plugin version: `0.1.11`
+- Plugin version: `0.1.12`
 
 The previous 0.1.6 version was refused by directory policy. Version 0.1.7 moves
 the four OpenAI-only `agents/openai.yaml` files outside this submission folder;
@@ -118,6 +118,10 @@ refused it for commands or web addresses in the plugin's text, naming the word
 and skills, and removes the author email from the Claude manifest; the contact
 address stays in the README. If harmless text is still flagged, use
 **Appeal this decision** and explain why the text is needed.
+
+Once a version is live, keep `name`, `displayName` and `author` in
+`.claude-plugin/plugin.json` identical to it. The directory does not automatically
+accept an update that changes them.
 
 Connect a GitHub account with push access, validate the current commit, inspect
 the imported listing and four skills, and fill in accurate data-handling and

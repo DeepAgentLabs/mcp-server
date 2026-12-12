@@ -65,7 +65,7 @@ metadata and larger icon) live in a separate repository folder. The repository's
 ZIP builder adds them to the OpenAI package.
 
 Keep the complete plugin directory when distributing it because the skills
-share a relative reference guide. Plugin version **0.1.11** is independent of the
+share a relative reference guide. Plugin version **0.1.12** is independent of the
 Python server's package version.
 
 ## Privacy and support
