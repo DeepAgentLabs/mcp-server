@@ -4,7 +4,7 @@ description: >-
   Build or integrate applications with DeepAgentLabs products using their
   AI-readable documentation: AgenticLens, Agentic Evals, Agentic Chaos,
   Agentic Sidecar, AgenticOps Control Tower, AI Operations Specification,
-  and the shared MCP server. Use for product API examples, package selection,
+  and the shared MCP server. Use for product API examples, library selection,
   instrumentation, evaluation, supervision and ecosystem integration code.
 ---
 
@@ -19,12 +19,12 @@ Map the user's requested behavior to the products that own it. Select only
 needed products; a request to use one library does not require the whole stack.
 Use `core.docs_catalog` and `core.docs_search` to locate relevant public APIs,
 configuration and examples. Read the complete sections with `core.docs_read`
-before choosing signatures, extras, environment variables or artifact shapes.
+before choosing signatures, optional features, configuration or artifact shapes.
 Use returned section IDs and follow `next_offset` until the selection is complete.
 
-Compare documentation snapshot versions with the user's installed versions or
-project dependency constraints. `core.compatibility` reports the server's
-installed distributions, not the user's laptop. A declared internal helper in
+Compare documentation snapshot versions with the versions the user's project
+uses or allows. `core.compatibility` reports the product
+versions on the server, not on the user's laptop. A declared internal helper in
 an AI-readable reference is not automatically a supported public API.
 
 ## Implement the requested integration
@@ -45,14 +45,13 @@ changes and run the relevant validation. If they ask for an explanation or
 example, provide that without changing their project. State the version and
 source used, required setup and any unsupported boundary that affects the task.
 
-A hosted MCP credential does not install packages on the user's computer or
-connect a live local task. Wire local instrumentation, credentials and an actual
+A hosted MCP connection does not add libraries to the user's computer or
+connect a live local task. Wire local instrumentation, account access and an actual
 runtime connection when the requested integration needs them. Sidecar discovery
 alone is not enforcement; a serialized decision or AIOS artifact grants no authority.
 
 ## Deliver
 
-Provide working changes or the requested example, installation/configuration
-steps that the evidence supports, and the observed validation result. Cite the
+Provide working changes or the requested example, setup steps that the evidence supports, and the observed validation result. Cite the
 product reference for non-obvious API choices. Do not describe a successful
-synthetic example, package installation or schema validation as production acceptance.
+synthetic example, library setup or schema validation as production acceptance.
