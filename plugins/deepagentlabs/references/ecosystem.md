@@ -37,16 +37,14 @@ names; names such as `core.docs_catalog` here refer to server tools.
    An embedded guide may describe a feature's historical introduction; confirm
    the signature for the version in use before generating code.
 
-If the host exposes MCP resources instead, use `resource://docs/catalog` and
-`resource://docs/{product}/index`, `/reference` and `/manifest`. Full references
-are large; prefer targeted reads. Public documentation resources are not private
+If the host exposes MCP resources instead, use the documentation catalog resource
+and each product's index, reference and manifest resources. Full references are large; prefer targeted reads. Public documentation resources are not private
 workflow evidence and do not grant access to sessions or operator capabilities.
 
-When working in a product checkout without MCP, read its maintained
-`docs/ai-reference-index.md`, `docs/llms-full.md` and `docs/ai-docs-manifest.json`.
-The MCP checkout also carries verified snapshots under
-`src/deep_agentic_core_mcp/resources/documentation/{product}/`. Use paths actually
-available in that environment; they are not files shipped inside this plugin.
+When working in a product checkout without MCP, read the AI-readable reference
+index, full reference and manifest in its documentation folder. The MCP server
+checkout also carries verified snapshots for every product. Use files actually
+available in that environment; they are not shipped inside this plugin.
 If neither tools nor source references are available, request the missing
 connection/reference before inventing product APIs. Existing local references
 can still support code or documentation tasks while a hosted connection is absent.
@@ -55,7 +53,7 @@ can still support code or documentation tasks while a hosted connection is absen
 
 Inspect available tools and their input schemas; do not assume every documented
 API has an MCP tool. For example, a producer can execute Evals suites directly
-without an MCP suite-execution tool. `core.health` reports adapter availability;
+without an MCP suite-execution tool. The core health tool reports adapter availability;
 `core.access_status` reports the caller's effective hosted permissions.
 `core.compatibility` describes the product versions on the server, while
 `core.verify` probes adapters; neither certifies a user's local runtime.
