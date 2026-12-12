@@ -48,16 +48,26 @@ of the manuals or assume that the user's machine has a sibling checkout.
 
 ```text
 plugins/deepagentlabs/
-  plugin.json
-  mcp.json
   .claude-plugin/plugin.json
   .mcp.json
   skills/<skill-name>/SKILL.md
   .claude-plugin/icon.png
   references/ecosystem.md
   README.md
-  LICENSE
+  LICENSE.md
+
+plugin-metadata/openai/
+  plugin.json
+  mcp.json
+  .claude-plugin/icon.png
+  skills/<skill-name>/agents/openai.yaml
 ```
+
+The Claude folder contains only the files listed above.
+`scripts/prepare_submission.py` rejects any other file, symlinks, and text files
+that are not plain UTF-8. Claude's directory refuses restricted file types from
+organizations that are not Verified, so add OpenAI-only files under
+`plugin-metadata/openai/` instead. The builder overlays them into the OpenAI ZIP.
 
 OpenAI skill display metadata lives separately in
 `plugin-metadata/openai/skills/<skill-name>/agents/openai.yaml`.
