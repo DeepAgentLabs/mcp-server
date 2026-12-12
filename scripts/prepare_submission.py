@@ -32,6 +32,25 @@ CLAUDE_FILES = (
     "references/*.md",
     "skills/*/SKILL.md",
 )
+# Approximates the portal's word check. It can flag harmless text, so reword instead of
+# adding exceptions. Commands are refused in every file; addresses may stay in the README.
+CLAUDE_COMMAND_TEXT = re.compile(
+    r"""(?x)
+    (?i:\b(?:(?:un|re)?install\w*|npm|npx|pip|pipx|pypi|uvx|yarn|pnpm|brew|curl|wget)\b)
+    | (?i:\b(?:shell|bash|sudo|commands?|tokens?|credentials?|secrets?|api\ keys?)\b)
+    | (?i:\benvironment\ variables?\b) | \$\{?\w | `! | &\#?\w+; | (?<!\S)--[a-z]
+    | \.mcp\b | \b(?:CLAUDE|AGENTS|README)\b
+    | \b(?:PreToolUse|PostToolUse|SessionStart|SessionEnd|UserPromptSubmit)\b
+    """
+)
+CLAUDE_ADDRESS_TEXT = re.compile(
+    r"""(?ix)
+    [a-z][a-z0-9+.-]*:// | [\w.+-]+@[\w-]
+    | \b[\w-]+\.(?:ai|app|co|com|dev|health|io|md|net|org|run|sh|tools|top)\b
+    | \b[\w-]+\.(?:json|ya?ml|toml|env)\b
+    """
+)
+MARKDOWN_LINK_TARGET = re.compile(r"\]\((?:\.\./)+[\w./-]+\.md\)")
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"}
 
 
@@ -70,6 +89,23 @@ def check_claude_files(source: Path) -> int:
     return len(present)
 
 
+def check_claude_text(source: Path) -> None:
+    """Reject commands and web addresses in text that Claude's word check reads."""
+    findings = []
+    texts = [*source.glob("references/*.md"), *source.glob("skills/*/SKILL.md")]
+    for path in sorted([*texts, *source.glob("README.md")]):
+        patterns = [CLAUDE_COMMAND_TEXT]
+        if path in texts:
+            patterns.append(CLAUDE_ADDRESS_TEXT)
+        text = MARKDOWN_LINK_TARGET.sub("]", path.read_text(encoding="utf-8"))
+        for number, line in enumerate(text.splitlines(), start=1):
+            for pattern in patterns:
+                for match in pattern.finditer(line):
+                    findings.append(f"{path.relative_to(source)}:{number} ({match.group(0)})")
+    if findings:
+        raise ValueError("Commands or web addresses in Claude text: " + ", ".join(findings))
+
+
 def copy_candidate(candidate: Path) -> None:
     """Assemble OpenAI metadata outside the folder scanned by Claude's directory."""
     expected = {
@@ -87,6 +123,7 @@ def copy_candidate(candidate: Path) -> None:
     if any(path.is_symlink() for path in OPENAI_METADATA.rglob("*")):
         raise ValueError("OpenAI metadata must not contain symlinks")
     check_claude_files(SOURCE)
+    check_claude_text(SOURCE)
     check_claude_image_budget(SOURCE)
     shutil.copytree(SOURCE, candidate)
     for relative in sorted(expected):

@@ -608,7 +608,7 @@ Check the client's executable/environment, optional adapter readiness and select
 
 Source: [docs/api-reference.md](https://github.com/DeepAgentLabs/mcp-server/blob/main/docs/api-reference.md)
 
-**Version:** 1.3.3
+**Version:** 1.3.4
 
 The server's public interface is the MCP protocol: tools, resources and prompt templates, served over local stdio or authenticated HTTP. This page lists every interface in one place. For each tool's exact input schema, prerequisites and examples, see the [generated tool catalog](https://github.com/DeepAgentLabs/mcp-server/blob/main/docs/tools.md).
 
@@ -3552,6 +3552,12 @@ The Claude folder contains only the files listed above.
 that are not plain UTF-8. Claude's directory refuses restricted file types from
 organizations that are not Verified, so add OpenAI-only files under
 `plugin-metadata/openai/` instead. The builder overlays them into the OpenAI ZIP.
+
+The directory also word-matches skill and reference text for setup steps, shell
+commands, account-secret names and web addresses, even in harmless sentences. Web
+addresses may stay in the plugin README, but the other wording may not. Keep such
+details in the product references that the skills retrieve. The builder runs an approximate local version of this
+check; only the portal's result is authoritative.
 
 OpenAI skill display metadata lives separately in
 `plugin-metadata/openai/skills/<skill-name>/agents/openai.yaml`.

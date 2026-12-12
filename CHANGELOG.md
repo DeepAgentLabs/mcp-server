@@ -6,6 +6,19 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## 1.3.4 - 2026-12-12
+
+### Fixed
+
+- Prepare independent plugin 0.1.10 after Claude refused 0.1.9 for commands or web
+  addresses in its text. Reword the skills and shared reference guide without
+  changing their workflows or safety limits, and drop the author email from the
+  Claude manifest. Portal revalidation remains required.
+
+### Added
+
+- Check Claude skill and reference text for restricted words before packaging.
+
 ## 1.3.3 - 2026-12-12
 
 ### Fixed
