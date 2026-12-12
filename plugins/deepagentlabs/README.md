@@ -17,20 +17,20 @@ The server provides AI-readable references for AgenticLens, Agentic Evals,
 Agentic Chaos, Agentic Sidecar, AgenticOps Control Tower, AI Operations
 Specification, and the shared MCP server. The skills retrieve relevant sections
 through the documentation tools instead of carrying duplicate manuals.
-Documentation snapshot versions can differ from installed package versions.
+Documentation snapshot versions can differ from the product versions in your project.
 
 ## Connecting
 
-Create a free DeepAgentLabs API key at
-<https://mcp.deepagentlabs.io/signup>. Connect through the host's OAuth flow and
+Create a free DeepAgentLabs account key on the
+[sign-up page](https://mcp.deepagentlabs.io/signup). Connect through the host's OAuth flow and
 enter your key on the DeepAgentLabs consent page. The hosted connector is
 published in Claude's directory. The skill bundle has its own directory
 submission and validation process.
 
-Account permissions apply to every tool call. The package contains no account
-keys, tokens or client secrets and does not read credentials from the user's
-machine. OAuth clients and secrets are configured by the service operator and
-host; installers should not copy them into the package.
+Account permissions apply to every tool call. The plugin contains no account
+keys or other sign-in data and does not read any from the user's machine. The
+service operator and the host configure OAuth; never copy account keys into the
+plugin.
 
 ## Data flow and scope
 
@@ -41,8 +41,8 @@ host, and workflow/session state can be stored in the user's account. Share only
 information needed for the task and that you are authorized to provide.
 
 Some workflows need compatible input artifacts or a separately configured
-runtime with appropriate permissions. A hosted connection does not install
-Python packages, bind local instrumentation, or automatically control agents on
+runtime with appropriate permissions. A hosted connection does not add
+libraries, bind local instrumentation, or automatically control agents on
 the user's computer. Hosted execution of local chaos scripts is disabled.
 Sidecar discovery alone is not live enforcement, and a recommendation is not
 human approval.
@@ -50,7 +50,7 @@ human approval.
 Native Claude Code loopback OAuth registration is not supported by the current
 pre-registered clients. The tested account-linking paths use the fixed callbacks
 of hosted ChatGPT and Claude connectors. Treat other surfaces' authentication
-requirements separately rather than assuming an installation creates a working
+requirements separately rather than assuming that adding the plugin creates a working
 runtime connection.
 
 ## Package layout
