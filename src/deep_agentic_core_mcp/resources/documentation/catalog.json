@@ -197,15 +197,15 @@
       "product": "mcp-server",
       "name": "MCP Server",
       "distribution": "deep-agentic-core-mcp",
-      "version": "1.3.1",
-      "source_commit": "68852993898c2b0e8f743c28a37acf13fd1e9873",
+      "version": "1.3.2",
+      "source_commit": "8d85ebaa762b49046d163fe2dc1186011e07c2e8",
       "repository": "https://github.com/DeepAgentLabs/mcp-server",
       "source_path": "docs/llms-full.md",
-      "source_url": "https://github.com/DeepAgentLabs/mcp-server/blob/68852993898c2b0e8f743c28a37acf13fd1e9873/docs/llms-full.md",
+      "source_url": "https://github.com/DeepAgentLabs/mcp-server/blob/8d85ebaa762b49046d163fe2dc1186011e07c2e8/docs/llms-full.md",
       "assets": {
         "reference": {
           "file": "llms-full.md",
-          "sha256": "5da36c12395a317649ec2d227e0cc2505bd1a067a6139fdf3aae6c1c8d39a893",
+          "sha256": "9d1f8f583c57529dfbdbf3810a99887c6a14e5cba90ef205b4a159fdd08d1478",
           "bytes": 370013
         },
         "index": {
@@ -215,7 +215,7 @@
         },
         "manifest": {
           "file": "ai-docs-manifest.json",
-          "sha256": "f4bcb217d7fc0e1e32d26c213e25851ddf8a47e2135de1c9411b07f749fd1a37",
+          "sha256": "77c6f6c502fb6a46cc506a8a738a1da0e7827d4744d6688e6eeef8125ee1459d",
           "bytes": 20473
         },
         "license": {
