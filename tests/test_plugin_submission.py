@@ -57,6 +57,42 @@ def test_missing_openai_metadata_fails_before_copy(
     assert not candidate.exists()
 
 
+def test_claude_source_text_avoids_restricted_words() -> None:
+    submission.check_claude_text(submission.SOURCE)
+    manifest = json.loads((submission.SOURCE / ".claude-plugin/plugin.json").read_text())
+    assert "email" not in manifest["author"]
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "differs from installed libraries",
+        "run npm first",
+        "not shell commands",
+        "use $TOKEN",
+        "see https://example.com",
+        "read resource://docs/catalog",
+        "call `core.health`",
+        "edit .mcp.json",
+        "mail person@example.org",
+        "pass --allowedTools",
+    ],
+)
+def test_claude_text_check_rejects_commands_and_addresses(tmp_path: Path, line: str) -> None:
+    skill = tmp_path / "skills/demo/SKILL.md"
+    skill.parent.mkdir(parents=True)
+    skill.write_text(line + "\n")
+    with pytest.raises(ValueError, match=r"skills/demo/SKILL\.md:1"):
+        submission.check_claude_text(tmp_path)
+
+
+def test_claude_text_check_allows_tools_and_relative_links(tmp_path: Path) -> None:
+    skill = tmp_path / "skills/demo/SKILL.md"
+    skill.parent.mkdir(parents=True)
+    skill.write_text("Read [the guide](../../references/ecosystem.md), then `core.docs_read`.\n")
+    submission.check_claude_text(tmp_path)
+
+
 def test_claude_source_image_budget() -> None:
     assert 0 < submission.check_claude_image_budget(submission.SOURCE) <= 500_000
 
