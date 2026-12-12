@@ -59,6 +59,32 @@ def test_claude_source_image_budget() -> None:
     assert 0 < submission.check_claude_image_budget(submission.SOURCE) <= 500_000
 
 
+def test_claude_source_holds_only_allowlisted_files() -> None:
+    source = submission.SOURCE
+    assert submission.check_claude_files(source) == 9
+    for name in ("plugin.json", "mcp.json", "LICENSE"):
+        assert not (source / name).exists()
+
+
+@pytest.mark.parametrize(
+    "name",
+    ["LICENSE", "plugin.json", "mcp.json", "AGENTS.md", "skills/demo/run.sh", "agents/x.md"],
+)
+def test_claude_allowlist_rejects_other_files(tmp_path: Path, name: str) -> None:
+    target = tmp_path / name
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text("content\n")
+    with pytest.raises(ValueError, match="outside the Claude allowlist"):
+        submission.check_claude_files(tmp_path)
+
+
+@pytest.mark.parametrize("content", [b"#!/bin/sh\n", b"text\0more"])
+def test_claude_allowlist_rejects_disguised_content(tmp_path: Path, content: bytes) -> None:
+    (tmp_path / "README.md").write_bytes(content)
+    with pytest.raises(ValueError, match="not plain text"):
+        submission.check_claude_files(tmp_path)
+
+
 def test_claude_image_budget_counts_all_images(tmp_path: Path) -> None:
     (tmp_path / "icon.png").write_bytes(b"x" * 300_000)
     assets = tmp_path / "assets"
