@@ -65,7 +65,7 @@ The Claude bundle uses a compact existing DeepAgentLabs brand image. The OpenAI
 ZIP builder adds the larger listing icon required by that platform.
 
 Keep the complete plugin directory when distributing it because the skills
-share a relative reference guide. Plugin version **0.1.8** is independent of the
+share a relative reference guide. Plugin version **0.1.9** is independent of the
 Python server's package version.
 
 ## Privacy and support
