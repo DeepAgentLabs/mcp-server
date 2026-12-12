@@ -2,7 +2,8 @@
 
 Build and assess agent workflows using DeepAgentLabs tools and versioned product
 references. This plugin combines four shared skills with the hosted MCP service
-at <https://mcp.deepagentlabs.io/mcp>.
+on the
+[DeepAgentLabs server](https://mcp.deepagentlabs.io/mcp).
 
 | Skill | Example request |
 | --- | --- |
@@ -56,8 +57,9 @@ runtime connection.
 ## Package layout
 
 The package includes the four skills, their shared reference guide, the plugin
-manifest, the remote MCP connection file and the license. The bundled brand image is used only for display through the manifests'
-listing fields. There are no executable scripts, hooks or local MCP launchers.
+manifest, the remote MCP connection file and the license. The bundled brand image
+is used only for display in listings. There are no executable scripts, hooks or
+local MCP launchers.
 Files that only OpenAI uses (its manifest, connection file, skill display
 metadata and larger icon) live in a separate repository folder. The repository's
 ZIP builder adds them to the OpenAI package.
@@ -72,7 +74,7 @@ Python server's package version.
 - [Privacy Policy](https://deepagentlabs.io/privacy/)
 - [Terms of Service](https://deepagentlabs.io/terms/)
 - [Report an issue](https://github.com/DeepAgentLabs/mcp-server/issues)
-- Contact: <deepagentlabs@gmail.com>
+- Contact: deepagentlabs@gmail.com
 
 The service is free and does not process purchases or payments. Public policy
 pages describe data handling, storage, revocation and deletion requests.
