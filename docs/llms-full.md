@@ -608,7 +608,7 @@ Check the client's executable/environment, optional adapter readiness and select
 
 Source: [docs/api-reference.md](https://github.com/DeepAgentLabs/mcp-server/blob/main/docs/api-reference.md)
 
-**Version:** 1.3.0
+**Version:** 1.3.1
 
 The server's public interface is the MCP protocol: tools, resources and prompt templates, served over local stdio or authenticated HTTP. This page lists every interface in one place. For each tool's exact input schema, prerequisites and examples, see the [generated tool catalog](https://github.com/DeepAgentLabs/mcp-server/blob/main/docs/tools.md).
 
@@ -3536,11 +3536,18 @@ plugins/deepagentlabs/
   .claude-plugin/plugin.json
   .mcp.json
   skills/<skill-name>/SKILL.md
-  skills/<skill-name>/agents/openai.yaml
+  .claude-plugin/icon.png
   references/ecosystem.md
   README.md
   LICENSE
 ```
+
+OpenAI skill display metadata lives separately in
+`plugin-metadata/openai/skills/<skill-name>/agents/openai.yaml`.
+`scripts/prepare_submission.py` adds it to the OpenAI candidate ZIP. Keep these
+`agents/` directories outside the Claude submission folder: the directory can
+treat them as agent components even though they contain only OpenAI UI metadata.
+The Claude source keeps all four skills and the shared reference guide.
 
 The portable `mcp.json` uses Streamable HTTP; Claude's `.mcp.json` uses its `http`
 transport name. Both declare `https://mcp.deepagentlabs.io/mcp`, contain no secrets
@@ -4788,6 +4795,10 @@ see [the operator guide](https://github.com/DeepAgentLabs/mcp-server/blob/main/d
 
 MCP 0.6.5 adds read-only `tower.capability_contract` with `{}`. See [credentials, candidate semantics and older-server errors](https://github.com/DeepAgentLabs/mcp-server/blob/main/docs/tower-0.10-compatibility.md#discover-through-mcp-065).
 
+
+For Perplexity custom connectors and the four-skill plugin import, follow
+[Perplexity setup](https://github.com/DeepAgentLabs/mcp-server/blob/main/docs/perplexity-connector.md).
+
 ---
 
 ## Getting started
@@ -5984,6 +5995,7 @@ class OAuthServer():
     def consent_response(self, client_id: str, pending: str, *, error: str='', status: int=200) -> HTMLResponse: ...
     async def stylesheet(self, request: Request) -> Response: ...
     async def branding_asset(self, request: Request) -> Response: ...
+    def consent_error(self, reason: str, status: int=403) -> JSONResponse: ...
     async def approve(self, request: Request) -> Response: ...
     def client_auth_methods(self) -> list[str]: ...
     def authenticate_client(self, request: Request, form: dict[str, str]) -> bool: ...
