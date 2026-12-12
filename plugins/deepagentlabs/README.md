@@ -55,17 +55,15 @@ runtime connection.
 
 ## Package layout
 
-The package includes the four skills, their shared reference guide, portable
-OpenAI metadata, Claude metadata and the corresponding remote MCP connection
-files. The bundled brand image is used only for display through the manifests'
+The package includes the four skills, their shared reference guide, the plugin
+manifest, the remote MCP connection file and the license. The bundled brand image is used only for display through the manifests'
 listing fields. There are no executable scripts, hooks or local MCP launchers.
-OpenAI skill display metadata is added by the repository's ZIP builder from a
-separate metadata folder; it is excluded from this Claude submission folder.
-The Claude bundle uses a compact existing DeepAgentLabs brand image. The OpenAI
-ZIP builder adds the larger listing icon required by that platform.
+Files that only OpenAI uses (its manifest, connection file, skill display
+metadata and larger icon) live in a separate repository folder. The repository's
+ZIP builder adds them to the OpenAI package.
 
 Keep the complete plugin directory when distributing it because the skills
-share a relative reference guide. Plugin version **0.1.8** is independent of the
+share a relative reference guide. Plugin version **0.1.9** is independent of the
 Python server's package version.
 
 ## Privacy and support

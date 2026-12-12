@@ -4,14 +4,14 @@
   "distribution": "deep-agentic-core-mcp",
   "document": "llms-full.md",
   "content_type": "text/markdown; charset=utf-8",
-  "sha256": "9d1f8f583c57529dfbdbf3810a99887c6a14e5cba90ef205b4a159fdd08d1478",
+  "sha256": "fd89e0239e30bf8e5f72acdaa4921e385362f9e9717bfc4935576a590a2c910e",
   "source_hash_normalization": "UTF-8 text with LF newlines",
   "human_guide": "developer-guide.md",
   "sources": [
     {
       "path": "pyproject.toml",
       "kind": "package-metadata",
-      "sha256": "e2203658238ad4560c27b73ce2fc8b02fd6f7f91e0042aad19c27ec2e3400ed8"
+      "sha256": "72c07255e905267dcc942808377791bb67c0998840aa866fdb8af4ee2e03c036"
     },
     {
       "path": "docs/ai-docs.json",
@@ -36,7 +36,7 @@
     {
       "path": "docs/api-reference.md",
       "kind": "reference",
-      "sha256": "b35ffea5cdb030c5df6a42643b0bc8dedcfba5c3bc96a8dc9e1cf36eddbe2508"
+      "sha256": "baf1277de0d1a01845ca5242ab9615049990bcee80b1bccf8cd4604697a80656"
     },
     {
       "path": "docs/ecosystem-ai-reference.md",
@@ -71,12 +71,12 @@
     {
       "path": "docs/chatgpt-oauth.md",
       "kind": "reference",
-      "sha256": "a3bdc2a374b0326e0aad115262fd06eb2b517e9835db2bbbb43ff36800bfc80b"
+      "sha256": "dd18c921a3b0e6879ebd9fa1c24cc0e9d429d3903089a4f8b255d321c16936de"
     },
     {
       "path": "docs/plugin-skills.md",
       "kind": "reference",
-      "sha256": "d7104141822bd8acafc8f6e3bd93222b184b2d1485559c57d4ebafd9c081ad0c"
+      "sha256": "9ecfe2c12eec79a84a96940b5ab2364f1b066866106b19981e5d4594b9a9f10a"
     },
     {
       "path": "docs/access-control.md",
@@ -261,7 +261,7 @@
     {
       "path": "src/deep_agentic_core_mcp/__init__.py",
       "kind": "source-contract",
-      "sha256": "429b0f6320e17ec2f10107b62ea0259fee5d314d644106240350d7057c366566"
+      "sha256": "147180ced2118d4fe180234e50a2ffb5d45410d50cce694fbcc67bcfcddb3f1f"
     },
     {
       "path": "src/deep_agentic_core_mcp/adapters/__init__.py",

@@ -20,7 +20,25 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "plugins/deepagentlabs"
 OPENAI_METADATA = ROOT / "plugin-metadata/openai"
 CLAUDE_IMAGE_BUDGET = 500_000  # Conservative decimal budget below the 500 KiB portal limit.
+# The portable Agent Plugins manifest and connection file used by OpenAI only.
+PORTABLE_FILES = ("plugin.json", "mcp.json")
+# Stricter than the portal: an unverified organization's plugin carries only these paths.
+CLAUDE_FILES = (
+    ".claude-plugin/plugin.json",
+    ".claude-plugin/icon.png",
+    ".mcp.json",
+    "LICENSE.md",
+    "README.md",
+    "references/*.md",
+    "skills/*/SKILL.md",
+)
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"}
+
+
+def packaged_file(relative: str) -> Path:
+    """Locate an OpenAI package file, preferring metadata kept outside Claude's source."""
+    overlay = OPENAI_METADATA / relative
+    return overlay if overlay.is_file() else SOURCE / relative
 
 
 def check_claude_image_budget(source: Path) -> int:
@@ -33,6 +51,23 @@ def check_claude_image_budget(source: Path) -> int:
     if total > CLAUDE_IMAGE_BUDGET:
         raise ValueError(f"Claude image budget exceeded: {total} > {CLAUDE_IMAGE_BUDGET} bytes")
     return total
+
+
+def check_claude_files(source: Path) -> int:
+    """Reject files that Claude's directory may refuse from an unverified organization."""
+    present = {path for path in source.rglob("*") if path.is_symlink() or not path.is_dir()}
+    allowed = {path for pattern in CLAUDE_FILES for path in source.glob(pattern)}
+    unexpected = sorted(str(path.relative_to(source)) for path in present - allowed)
+    if unexpected:
+        raise ValueError("Files outside the Claude allowlist: " + ", ".join(unexpected))
+    for path in sorted(present):
+        if path.is_symlink():
+            raise ValueError(f"Claude source must not contain symlinks: {path.name}")
+        if path.suffix.lower() not in IMAGE_SUFFIXES:
+            text = path.read_bytes().decode("utf-8")
+            if "\0" in text or text.startswith("#!"):
+                raise ValueError(f"Claude source file is not plain text: {path.name}")
+    return len(present)
 
 
 def copy_candidate(candidate: Path) -> None:
@@ -51,12 +86,15 @@ def copy_candidate(candidate: Path) -> None:
         raise ValueError("OpenAI display metadata must match the source skills")
     if any(path.is_symlink() for path in OPENAI_METADATA.rglob("*")):
         raise ValueError("OpenAI metadata must not contain symlinks")
+    check_claude_files(SOURCE)
     check_claude_image_budget(SOURCE)
     shutil.copytree(SOURCE, candidate)
     for relative in sorted(expected):
         target = candidate / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(OPENAI_METADATA / relative, target)
+    for name in PORTABLE_FILES:
+        shutil.copyfile(packaged_file(name), candidate / name)
     # OpenAI requires a square logo of at least 256 px; Claude uses a smaller
     # existing brand asset to stay below its aggregate unverified image limit.
     shutil.copyfile(
@@ -82,14 +120,14 @@ def main() -> None:
     for item in SOURCE.rglob("*"):
         if item.is_symlink():
             raise ValueError("Submission source must not contain symlinks")
-    manifest = json.loads((SOURCE / "plugin.json").read_text())
+    manifest = json.loads(packaged_file("plugin.json").read_text())
     compatibility = json.loads((SOURCE / ".claude-plugin/plugin.json").read_text())
     assert manifest["name"] == compatibility["name"] == "deepagentlabs"
     assert manifest["version"] == compatibility["version"]
     assert re.fullmatch(r"\d+\.\d+\.\d+", manifest["version"])
     assert not (SOURCE / ".app.json").exists()
     for filename in ("plugin.json", ".claude-plugin/plugin.json", ".codex-plugin/plugin.json"):
-        path = SOURCE / filename
+        path = packaged_file(filename)
         if path.exists():
             data = json.loads(path.read_text())
             assert data.get("apps") is None
@@ -116,7 +154,7 @@ def main() -> None:
         for entry in entries:
             assert all(isinstance(entry[k], str) and entry[k].strip() for k in fields)
     assert len(list((SOURCE / "skills").glob("*/SKILL.md"))) == 4
-    mcp = json.loads((SOURCE / "mcp.json").read_text())
+    mcp = json.loads(packaged_file("mcp.json").read_text())
     endpoint = mcp["mcpServers"]["deepagentlabs"]["url"]
     assert endpoint == "https://mcp.deepagentlabs.io/mcp"
     assert "clientSecret" not in json.dumps(mcp) and "Authorization" not in json.dumps(mcp)
@@ -150,6 +188,7 @@ def main() -> None:
         "archive": archive.name,
         "sha256": digest,
         "local_structure_checks": "passed",
+        "claude_source_files": check_claude_files(SOURCE),
         "claude_source_image_bytes": check_claude_image_budget(SOURCE),
         "missing_package_materials": missing,
         "manual_verifications_required": [

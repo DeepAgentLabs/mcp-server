@@ -6,6 +6,19 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## 1.3.3 - 2026-12-12
+
+### Fixed
+
+- Prepare independent plugin 0.1.9 after Claude refused 0.1.8 with the same
+  restricted-file finding. Move the OpenAI-only `plugin.json` and `mcp.json` out of
+  the Claude folder and rename its `LICENSE` to `LICENSE.md`. The OpenAI ZIP builder
+  restores the portable files. Portal revalidation remains required.
+
+### Added
+
+- Check the Claude plugin folder against a strict file allowlist before packaging.
+
 ## 1.3.2 - 2026-12-12
 
 ### Fixed

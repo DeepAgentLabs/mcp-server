@@ -1,7 +1,7 @@
-# OpenAI skill display metadata
+# OpenAI-only package files
 
-These files belong in `skills/<name>/agents/openai.yaml` in the OpenAI candidate
-ZIP. The builder at `scripts/prepare_submission.py` combines them with the shared
+The portable `plugin.json` and `mcp.json` belong at the root of the OpenAI
+candidate ZIP. The skill display files belong in `skills/<name>/agents/openai.yaml`. The builder at `scripts/prepare_submission.py` combines them with the shared
 source in `plugins/deepagentlabs`.
 
 Keep this directory outside the folder submitted to Claude. Its directory

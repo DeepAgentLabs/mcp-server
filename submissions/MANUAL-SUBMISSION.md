@@ -2,7 +2,7 @@
 
 The publisher confirmed the Claude MCP connector is Published. The Claude plugin
 bundle is in validation; the OpenAI plugin has not been submitted.
-Source plugin version: 0.1.8. Hosted runtime tested: 1.3.1.
+Source plugin version: 0.1.9. Hosted runtime tested: 1.3.1.
 
 ## 1. Finish the real demo and review rehearsal
 
@@ -13,7 +13,8 @@ actual calls/results, and record the result rather than claiming automatic
 model acceptance from the server probes. Use the dedicated reviewer account.
 
 Host the recording at a reviewer-accessible URL. Add the verified URL to
-`extensions.com.openai.review.demo_recording_url` in `plugin.json` and rebuild
+`extensions.com.openai.review.demo_recording_url` in
+`plugin-metadata/openai/plugin.json` and rebuild
 the ZIP. If the portal offers an editable demo field because the ZIP omits it,
 you can supply the recording there instead. Do not submit without the required
 recording and accurate case results.
@@ -83,7 +84,7 @@ In the same portal select **Submit new → Plugin bundle**:
 - Repository: `https://github.com/DeepAgentLabs/mcp-server`
 - Plugin path: `plugins/deepagentlabs`
 - Tracked branch: `main`
-- Plugin version: `0.1.8`
+- Plugin version: `0.1.9`
 
 The previous 0.1.6 version was refused by directory policy. Version 0.1.7 moves
 the four OpenAI-only `agents/openai.yaml` files outside this submission folder;
@@ -101,9 +102,15 @@ all bundled images together at 500 KiB; the single icon was 928,056 bytes.
 Version 0.1.8 replaces that Claude asset with the existing 34,319-byte, 152 px
 Control Tower logo. The OpenAI builder restores the original 1254 px icon from
 outside the submitted folder. Local preflight conservatively caps Claude images
-at 500,000 bytes and tests the aggregate, including nested files. This resolves
-the observed size violation; portal validation must still confirm whether
-additional files trigger the same broad finding.
+at 500,000 bytes and tests the aggregate, including nested files. 
+
+The portal refused 0.1.8 with the same finding, without naming the file. Version
+0.1.9 removes the remaining files outside Claude's standard layout: the root
+`plugin.json` and `mcp.json` (used only by OpenAI) and the extensionless `LICENSE`,
+now `LICENSE.md`. These are suspected triggers, not confirmed ones. If the finding
+persists, start a new submission from the same repository, folder and branch and
+select **Validate**: that view names the first refused file, and nothing is
+submitted until you choose to.
 
 Connect a GitHub account with push access, validate the current commit, inspect
 the imported listing and four skills, and fill in accurate data-handling and
