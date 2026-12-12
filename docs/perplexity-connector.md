@@ -72,8 +72,9 @@ Import plugin from GitHub** and use:
 
 <https://github.com/DeepAgentLabs/mcp-server/tree/main/plugins/deepagentlabs>
 
-Alternatively, upload the complete plugin ZIP. Perplexity accepts root
-`plugin.json` and `mcp.json`, or the supported Claude/Codex layouts. No additional
+This folder uses the Claude layout. Alternatively, upload the complete plugin ZIP
+built by `scripts/prepare_submission.py`, which also has root `plugin.json` and
+`mcp.json`. Perplexity accepts either layout. No additional
 Perplexity manifest extension is needed. OpenAI-specific authentication metadata
 does not configure a Perplexity OAuth client: configure Perplexity's connector
 separately as above. Never embed credentials or fixed request headers in the ZIP.
