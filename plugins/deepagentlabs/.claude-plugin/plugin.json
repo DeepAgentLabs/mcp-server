@@ -1,7 +1,7 @@
 {
   "name": "deepagentlabs",
   "displayName": "DeepAgentLabs - AgenticOps",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Build, diagnose and assess agent workflows with DeepAgentLabs product references and MCP tools.",
   "author": {
     "name": "PRAMOD BEGUR NAGARAJ",
@@ -11,7 +11,7 @@
   "homepage": "https://deepagentlabs.io",
   "repository": "https://github.com/DeepAgentLabs/mcp-server",
   "license": "MIT",
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://deepagentlabs.io/mcp/docs/",
   "supportUrl": "https://github.com/DeepAgentLabs/mcp-server/issues",
   "privacyPolicyUrl": "https://deepagentlabs.io/privacy/",
