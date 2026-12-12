@@ -6,6 +6,8 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## 1.3.1 - 2026-12-12
+
 ### Added
 
 - Prepare Perplexity connector support with a private credential generator, exact
@@ -29,6 +31,11 @@ This project follows [Semantic Versioning](https://semver.org/).
   AgenticOps in independent plugin bundle 0.1.4.
 
 ### Fixed
+
+- Prepare plugin 0.1.7 for Claude directory revalidation by moving OpenAI-only
+  agent display metadata outside the submitted folder and restoring it during
+  OpenAI ZIP assembly. Move the listing icon to Claude's recommended location.
+  Portal policy validation remains required; local validation is not approval.
 
 - Permit the ChatGPT OAuth callback to return submission logins to the OpenAI
   developer portal under the consent form CSP. Verify the full redirect chain
