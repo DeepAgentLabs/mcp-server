@@ -4,14 +4,14 @@
   "distribution": "deep-agentic-core-mcp",
   "document": "llms-full.md",
   "content_type": "text/markdown; charset=utf-8",
-  "sha256": "fd89e0239e30bf8e5f72acdaa4921e385362f9e9717bfc4935576a590a2c910e",
+  "sha256": "a9c34e3d588c55f499b09fc92159ad2c1b59bf3c9cd2a3002060b0ec2bfadeda",
   "source_hash_normalization": "UTF-8 text with LF newlines",
   "human_guide": "developer-guide.md",
   "sources": [
     {
       "path": "pyproject.toml",
       "kind": "package-metadata",
-      "sha256": "72c07255e905267dcc942808377791bb67c0998840aa866fdb8af4ee2e03c036"
+      "sha256": "e690ee930f9c14444566b70fee3a37abb815b5bd48bb75201558cc8b537cb424"
     },
     {
       "path": "docs/ai-docs.json",
@@ -36,7 +36,7 @@
     {
       "path": "docs/api-reference.md",
       "kind": "reference",
-      "sha256": "baf1277de0d1a01845ca5242ab9615049990bcee80b1bccf8cd4604697a80656"
+      "sha256": "963f2a0cdf690a420364fd35290f78e83143765a2b04c8dc8354482b500df9a8"
     },
     {
       "path": "docs/ecosystem-ai-reference.md",
@@ -76,7 +76,7 @@
     {
       "path": "docs/plugin-skills.md",
       "kind": "reference",
-      "sha256": "9ecfe2c12eec79a84a96940b5ab2364f1b066866106b19981e5d4594b9a9f10a"
+      "sha256": "7ec1366c3f27dea7746ca1cc98bc930e8fd3a8c176b9df0159d970647c368ddd"
     },
     {
       "path": "docs/access-control.md",
@@ -261,7 +261,7 @@
     {
       "path": "src/deep_agentic_core_mcp/__init__.py",
       "kind": "source-contract",
-      "sha256": "147180ced2118d4fe180234e50a2ffb5d45410d50cce694fbcc67bcfcddb3f1f"
+      "sha256": "fbae92159315924cce06a177255e5f5e7b5e2032befc08b882af7972e292fbfd"
     },
     {
       "path": "src/deep_agentic_core_mcp/adapters/__init__.py",
