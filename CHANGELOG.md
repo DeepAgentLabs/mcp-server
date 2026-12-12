@@ -6,6 +6,11 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Show the Claude plugin developer as "Pramod Begur Nagaraj & DeepAgentLabs Team",
+  matching the connector listing, in independent plugin bundle 0.1.11.
+
 ## 1.3.4 - 2026-12-12
 
 ### Fixed

@@ -5,10 +5,11 @@ plugin bundle is being validated separately; OpenAI submission remains in prepar
 
 The publisher selected individual identity **PRAMOD BEGUR NAGARAJ**, public
 contact **deepagentlabs@gmail.com**, no payments/purchases, and all countries each
-platform supports. The product name remains **DeepAgentLabs**. Identity and
+platform supports. The product name remains **DeepAgentLabs**. Claude listings show the
+developer as **Pramod Begur Nagaraj & DeepAgentLabs Team**. Identity and
 domain verification must still be checked in the actual portals.
 
-The canonical source is `plugins/deepagentlabs`, version 0.1.10. An OpenAI upload
+The canonical source is `plugins/deepagentlabs`, version 0.1.11. An OpenAI upload
 is a separate ZIP that adds the files in `plugin-metadata/openai`.
 Claude reads the plugin folder from GitHub and accepts the hosted MCP server as
 a separate connector submission. `claude-listing.json` is a human worksheet,

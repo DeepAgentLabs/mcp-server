@@ -1,10 +1,10 @@
 {
   "name": "deepagentlabs",
   "displayName": "DeepAgentLabs - AgenticOps",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "description": "Build, diagnose and assess agent workflows with DeepAgentLabs product references and MCP tools.",
   "author": {
-    "name": "PRAMOD BEGUR NAGARAJ",
+    "name": "Pramod Begur Nagaraj & DeepAgentLabs Team",
     "url": "https://deepagentlabs.io"
   },
   "homepage": "https://deepagentlabs.io",
